@@ -30,3 +30,10 @@ INNER JOIN category_translation as ct
     ON p.product_category_name = ct.product_category_name
 INNER JOIN brand_scope as bs
     ON bs.product_category_name_english = ct.product_category_name_english;
+
+/* 
+Total income for all segments was 1.19M BRL
+Peripherals is the segment with the highest total income, followed by PC (76%/$912k & 18.7%/$223k).
+    Audio represnts 4.2% of total income and Printing/Imaging represents less than 1% of total income.
+PC has the highest item to income ratio, with a $1098 average item value.
+*/ 

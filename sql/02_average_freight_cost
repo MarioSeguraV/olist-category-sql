@@ -1,0 +1,21 @@
+-- Q2: average freight value by segment 
+-- Grain: line per segment
+-- Filtered for PC, Peripherals, Office Headset, Printers
+
+SELECT 
+    bs.segment,
+    ROUND(AVG(oi.price), 2) as segment_avg_item_price,
+    ROUND(AVG(oi.freight_value), 2) as segment_avg_freight_value,
+    COUNT(oi.product_id) as total_sold_items
+FROM order_items as oi
+
+INNER JOIN products as p
+    ON oi.product_id = p.product_id
+INNER JOIN category_translation as ct
+    ON p.product_category_name = ct.product_category_name
+INNER JOIN brand_scope as bs
+    ON bs.product_category_name_english = ct.product_category_name_english
+
+GROUP BY bs.segment
+HAVING COUNT(oi.product_id) > 100
+ORDER BY total_sold_items DESC;
