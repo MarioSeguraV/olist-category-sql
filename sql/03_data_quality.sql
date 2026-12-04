@@ -74,3 +74,15 @@ WHERE
         This should be included in previous results.
     The remaining 10 products are not relevant for previous queries, as they belong to home products.
 */
+
+-- Post-shipment orders with date issues
+SELECT
+    COUNT(DISTINCT o.order_id) as total_orders_with_date_issues
+FROM orders as o
+WHERE
+    o.order_status IN ('delivered', 'shipped', 'invoiced') 
+    AND o.order_purchase_timestamp  > o.order_delivered_customer_date;
+
+/*
+No orders were found with date issues, so previous queries are not affected by this.
+*/
