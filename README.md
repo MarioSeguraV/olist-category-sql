@@ -8,7 +8,7 @@ Built with **DuckDB**. Every business question is a standalone, commented `.sql`
 
 ## Business scope
 
-Olist exposes product categories but no product names, so I mapped four categories into four hardware segments. This mapping is an **assumption**, kept in one lookup table (`sql/01_brand_scope.sql`) so it can be changed in a single place.
+The DB exposes product categories but no product names, so four categories were mapped out of four hardware segments. This mapping is an **assumption**, kept in one lookup table (`sql/01_brand_scope.sql`) so it can be changed in a single place.
 
 | Segment | Olist category |
 |---|---|
@@ -17,7 +17,7 @@ Olist exposes product categories but no product names, so I mapped four categori
 | Audio / Headsets | `audio` |
 | Printing & Imaging | `tablets_printing_image` |
 
-All amounts are in Brazilian reais (BRL).
+All amounts are in BRL.
 
 ## Key findings so far
 
@@ -54,7 +54,7 @@ All amounts are in Brazilian reais (BRL).
 
 ## SQL techniques used
 
-Multi-table joins, anti-joins (`LEFT JOIN ... IS NULL`), aggregation with `HAVING`, `COUNT(DISTINCT ...)` with attention to grain, date truncation and CTEs. Window functions, ranking and query performance analysis are next.
+Multi-table joins, anti-joins, aggregation with attention to grain, date truncation and CTEs. Window functions, ranking and query performance analysis are next.
 
 ## Roadmap
 
@@ -71,7 +71,7 @@ Multi-table joins, anti-joins (`LEFT JOIN ... IS NULL`), aggregation with `HAVIN
 - [ ] Query performance with `EXPLAIN ANALYZE`
 
 **Phase 2: visualization**
-- [ ] Dashboard on top of the SQL results (Power BI or Python)
+- [ ] Dashboard on top of the SQL results.
 
 ## How to run
 
